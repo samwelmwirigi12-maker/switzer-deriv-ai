@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWITZER DERIV AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eef5ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#09182b;border-bottom:1px solid #263b53}
+.logo{font-size:23px;font-weight:bold;color:#36d8c3}
+.logo span{color:#fff}
+header p{color:#91a6bd;font-size:11px;letter-spacing:3px}
+nav{display:flex;overflow-x:auto;gap:10px;padding:15px;background:#0b1b30}
+nav a{padding:12px;color:#d9e8f7;text-decoration:none;white-space:nowrap}
+nav a:first-child{background:#173650;border-radius:12px}
+main{padding:18px;max-width:950px;margin:auto}
+.hero,.panel,.stat{background:#10243c;border:1px solid #263d57;border-radius:19px;padding:22px;margin-bottom:18px}
+.hero{background:linear-gradient(130deg,#103e50,#12213c)}
+.hero h1{font-size:29px}
+.hero p,.muted{color:#9aacc2;line-height:1.6}
+.tag{display:inline-block;padding:10px 15px;border-radius:25px;background:#173d4c;color:#53e1d0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat strong{display:block;font-size:26px;margin-top:12px}
+.stat small{color:#9aacc2}
+h2{font-size:20px}
+label{display:block;margin:17px 0 8px;color:#bdcce0}
+input,select{width:100%;padding:15px;background:#09182b;color:white;border:1px solid #38506b;border-radius:12px;font-size:16px}
+button{padding:14px 18px;border:0;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(100deg,#23cbb9,#439af7);color:#06182b}
+.secondary{background:#263b55;color:white}
+.danger{background:#632d42;color:white}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.notice{padding:15px;background:#392f19;border:1px solid #66532b;color:#f3d98a;border-radius:12px;line-height:1.6;font-size:13px}
+.good{color:#48dfbb}
+footer{text-align:center;padding:30px;color:#8094ad;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SWITZER <span>DERIV AI</span></div>
+<p>TRADING INTELLIGENCE WORKSPACE</p>
+</header>
+
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#bot">Bot Builder</a>
+<a href="#market">Markets</a>
+<a href="#risk">Risk Manager</a>
+</nav>
+
+<main id="dashboard">
+
+<section class="hero">
+<p>TRADING INTELLIGENCE WORKSPACE</p>
+<h1>Welcome to SWITZER DERIV AI</h1>
+<p>Your trading workspace for market analysis, strategy building and risk management.</p>
+<span class="tag">PAPER / DEMO MODE ONLY</span>
+</section>
+
+<div class="grid">
+<div class="stat">
+<small>Connection</small>
+<strong id="connection">Not connected</strong>
+</div>
+<div class="stat">
+<small>Bot status</small>
+<strong id="status">Stopped</strong>
+</div>
+<div class="stat">
+<small>Paper trades</small>
+<strong id="trades">0</strong>
+</div>
+<div class="stat">
+<small>Wins / Losses</small>
+<strong id="results">0 / 0</strong>
+</div>
+</div>
+
+<section class="panel" id="market">
+<h2>Market Analysis</h2>
+<label>Select market</label>
+<select id="marketSelect">
+<option>Volatility 100 Index</option>
+<option>Volatility 75 Index</option>
+<option>Volatility 50 Index</option>
+<option>Volatility 25 Index</option>
+<option>Volatility 10 Index</option>
+</select>
+<p class="muted">Market data connection has not yet been configured.</p>
+<div class="stat">
+<small>Last digit</small>
+<strong id="digit">--</strong>
+</div>
+</section>
+
+<section class="panel" id="bot">
+<h2>Bot Builder</h2>
+<span class="tag">SIMULATION ONLY</span>
+
+<label>Strategy sequence</label>
+<select id="strategy">
+<option>Over 2 → After loss Over 3 → Back to Over 2</option>
+</select>
+
+<label>Virtual stake</label>
+<input id="stake" type="number" value="1" min="0.35" step="0.01">
+
+<label>Maximum paper trades</label>
+<input id="maximum" type="number" value="20" min="1" max="100">
+
+<label>Maximum session loss (virtual)</label>
+<input id="limit" type="number" value="5" min="0.35" step="0.01">
+
+<div class="buttons">
+<button class="primary" onclick="startBot()">Start paper bot</button>
+<button class="danger" onclick="stopBot()">Stop bot</button>
+<button class="secondary" onclick="resetBot()">Reset</button>
+</div>
+
+<div class="stat" style="margin-top:20px">
+<small>Current strategy</small>
+<strong id="currentStrategy">Over 2</strong>
+</div>
+
+<p class="muted" id="message">Bot is stopped. Configure your settings to begin.</p>
+</section>
+
+<section class="panel" id="risk">
+<h2>Risk Management</h2>
+<p class="muted">Session limits and trading discipline.</p>
+<div class="stat">
+<small>Maximum session loss</small>
+<strong id="riskLimit">$5.00</strong>
+</div>
+<div class="notice">
+Never risk money you cannot afford to lose. Test strategies on demo before considering real trading.
+</div>
+</section>
+
+<section class="panel">
+<h2>System Information</h2>
+<p class="muted">Website: SWITZER DERIV AI</p>
+<p class="muted">Platform: Netlify</p>
+<p class="muted">Trading mode: Paper only</p>
+<p class="good">Interface loaded successfully.</p>
+</section>
+
+</main>
+
+<footer>SWITZER DERIV AI · Independent trading workspace</footer>
+
+<script>
+let running=false;
+let trades=0;
+let wins=0;
+let losses=0;
+let afterLoss=false;
+
+function startBot(){
+ if(running)return;
+ const stake=Number(document.getElementById('stake').value);
+ const maximum=Number(document.getElementById('maximum').value);
+ const limit=Number(document.getElementById('limit').value);
+
+ if(stake<=0||maximum<1||limit<=0){
+  document.getElementById('message').textContent="Enter valid risk settings.";
+  return;
+ }
+
+ running=true;
+ document.getElementById('status').textContent="Demo active";
+ document.getElementById('message').textContent=
+ "Paper mode started. No live data or real trades are being processed.";
+}
+
+function stopBot(){
+ running=false;
+ document.getElementById('status').textContent="Stopped";
+ document.getElementById('message').textContent="Paper bot stopped.";
+}
+
+function resetBot(){
+ running=false;
+ trades=0;
+ wins=0;
+ losses=0;
+ afterLoss=false;
+ update();
+ document.getElementById('status').textContent="Stopped";
+ document.getElementById('currentStrategy').textContent="Over 2";
+ document.getElementById('message').textContent="Paper session reset.";
+}
+
+function update(){
+ document.getElementById('trades').textContent=trades;
+ document.getElementById('results').textContent=wins+" / "+losses;
+ document.getElementById('riskLimit').textContent=
+ "$"+Number(document.getElementById('limit').value).toFixed(2);
+}
+</script>
+
+</body>
+</html>
